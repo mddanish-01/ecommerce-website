@@ -28,13 +28,14 @@ if (productsGrid) {
         sunglasses: "Sunglasses"
     };
 
+    let allProducts = [];
     let activeFilter = "all";
     let activeSort = "featured";
 
 
     function getProducts() {
 
-        let list = products.slice();
+        let list = allProducts.slice();
 
         if (searchText) {
             const text = searchText.toLowerCase();
@@ -193,5 +194,15 @@ if (productsGrid) {
     }
 
 
-    showProducts();
+        async function loadProducts() {
+        try {
+            const response = await fetch("http://localhost:5000/api/products");
+            allProducts = await response.json();
+            showProducts();
+        } catch (error) {
+            productsGrid.innerHTML = "<p>Could not load products.</p>";
+        }
+    }
+
+    loadProducts();
 }

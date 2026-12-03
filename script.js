@@ -14,16 +14,31 @@ function openCart(){
 function openLoginPage(){
     let user = JSON.parse(localStorage.getItem("loggedInUser"));
 
-    if (user) {
-        let logout = confirm("Do you want to logout?");
-
-        if (logout) {
-            localStorage.removeItem("loggedInUser");
-            location.reload();
-        }
-    } else {
+    if (!user) {
         window.location.href = "login.html";
     }
+}
+
+let loggedUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+if (loggedUser) {
+    let allIcons = document.querySelectorAll(".icon-btn");
+
+    allIcons.forEach(function (button) {
+        if (button.querySelector(".fa-user")) {
+
+            let logoutBtn = document.createElement("span");
+            logoutBtn.className = "logout-btn";
+            logoutBtn.textContent = "Logout";
+            button.appendChild(logoutBtn);
+
+            logoutBtn.addEventListener("click", function (event) {
+                event.stopPropagation();
+                localStorage.removeItem("loggedInUser");
+                location.reload();
+            })
+        }
+    })
 }
 
 function goToSection(id){
@@ -845,6 +860,49 @@ document.querySelectorAll(".icon-btn").forEach((button) => {
             window.location.href = "wishlist.html";
         });
     }
+});
+
+function addQuickToCart(id) {
+    const product = products.find((item) => item.id == id);
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const found = cart.find((item) => item.id == id && item.size == "M");
+
+    if (found) {
+        found.quantity++;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            size: "M",
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+}
+
+document.querySelectorAll(".product-card").forEach((card) => {
+    const imageBox = card.querySelector(".product-image");
+
+    if (imageBox.querySelector(".quick-add-btn")) {
+        return;
+    }
+
+    const btn = document.createElement("button");
+    btn.className = "quick-add-btn";
+    btn.textContent = "Add to Cart";
+    imageBox.appendChild(btn);
+
+    btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        addQuickToCart(card.dataset.productId);
+        btn.textContent = "Added";
+        setTimeout(() => 
+        btn.textContent = "Add to Cart", 1500);
+    });
 });
 
 
