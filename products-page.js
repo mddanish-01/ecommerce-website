@@ -200,7 +200,8 @@ if (productsGrid) {
             allProducts = await response.json();
             showProducts();
         } catch (error) {
-            productsGrid.innerHTML = "<p>Could not load products.</p>";
+            allProducts = products;
+            showProducts()
         }
     }
 
