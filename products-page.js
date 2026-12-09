@@ -201,7 +201,7 @@ if (productsGrid) {
             showProducts();
         } catch (error) {
             allProducts = products;
-            showProducts()
+            showProducts();
         }
     }
 
