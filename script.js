@@ -1,3 +1,9 @@
+let API_URL = "http://localhost:5000";
+
+if (location.hostname !== "127.0.0.1" && location.hostname !== "localhost") {
+    API_URL = "https://mens-backend.onrender.com";
+}
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
